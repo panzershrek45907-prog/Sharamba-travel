@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Детали тура и бронирование — Шарамба</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="logo">Шарамба</a>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="tours.html" class="nav-link">Каталог туров</a>
+        <a href="legal.html#terms" class="nav-link">Оплата и возврат</a>
+        <a href="cabinet.html" class="nav-link">Кабинет</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 40px 16px; max-width: 820px;">
+    <a href="tours.html" style="display: inline-block; margin-bottom: 16px; color: var(--primary);">← Назад в каталог</a>
+    
+    <article style="background: #fff; padding: 24px; border-radius: 10px; border: 1px solid #cbd5e1;">
+      <img id="tourImage" src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=80" 
+           alt="Фото направления" style="width: 100%; height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 16px;">
+      <h1 id="tourTitle" style="margin-bottom: 8px;">Германия: Классика Баварии и Берлин</h1>
+      <p id="tourPrice" style="font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 16px;">480 000 ₸ / чел.</p>
+      <p id="tourDesc" style="color: #334155; margin-bottom: 16px;">Экскурсии по историческому центру Берлина, замки Баварии, трансферы и проживание в отелях 4* с завтраками.</p>
+      
+      <h3 style="margin-bottom: 8px;">Что входит в стоимость:</h3>
+      <ul style="margin-left: 20px; margin-bottom: 24px; color: #334155;">
+        <li>Авиаперелет из Казахстана туда и обратно (ручная кладь + багаж 20 кг)</li>
+        <li>Проживание в отеле 4* (завтраки «шведский стол»)</li>
+        <li>Медицинская страховка для выезжающих за рубеж</li>
+        <li>Групповой трансфер аэропорт — отель — аэропорт и сопровождение гида</li>
+      </ul>
+
+      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;">
+
+      <h2 style="margin-bottom: 16px;">Оформить заявку на бронирование</h2>
+      <form id="bookingForm" novalidate>
+        <div class="form-group">
+          <label for="bookDate">Желаемая дата вылета</label>
+          <input type="date" id="bookDate" required style="width: 100%; min-height: 40px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+        </div>
+
+        <div class="form-group">
+          <label for="bookGuests">Количество туристов</label>
+          <input type="number" id="bookGuests" min="1" max="10" value="1" required style="width: 100%; min-height: 40px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+        </div>
+
+        <div class="form-group">
+          <label for="bookPhone">Контактный телефон (РК)</label>
+          <input type="text" id="bookPhone" placeholder="+7 (700) 000-00-00" required>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="bookConsent" required>
+          <label for="bookConsent">
+            Подтверждаю ознакомление с <a href="legal.html#terms" target="_blank">Условиями бронирования и возврата</a> и даю согласие на обработку моих персональных данных согласно <a href="legal.html#privacy" target="_blank">Политике конфиденциальности</a>.
+          </label>
+        </div>
+
+        <div class="form-status" id="bookStatus" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-lg">Отправить заявку на бронь</button>
+      </form>
+    </article>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const tourKey = params.get('tour') || 'germany';
+    const toursData = {
+      germany: {
+        title: 'Германия: Классика Баварии и Берлин',
+        price: '480 000 ₸ / чел.',
+        desc: 'Экскурсии по историческому центру Берлина, замки Баварии, трансферы и проживание в отелях 4* с завтраками.',
+        img: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=80'
+      },
+      france: {
+        title: 'Франция: Романтика Парижа и Лазурный берег',
+        price: '540 000 ₸ / чел.',
+        desc: 'Прогулка по Сене, посещение Лувра, обзорная экскурсия по Парижу и 3 дня отдыха в Ницце.',
+        img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80'
+      },
+      greece: {
+        title: 'Греция: Античные Афины и остров Санторини',
+        price: '460 000 ₸ / чел.',
+        desc: 'Посещение Акрополя, паром на Санторини, закаты в Ие и пляжный отдых на Эгейском море.',
+        img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80'
+      },
+      poland: {
+        title: 'Польша: Королевский Краков и Варшава',
+        price: '390 000 ₸ / чел.',
+        desc: 'Прогулки по Старому городу Варшавы, Вавельский замок в Кракове, соляная шахта Величка и трансферы.',
+        img: 'https://images.unsplash.com/photo-1519197924294-4ba991a11128?auto=format&fit=crop&w=1000&q=80'
+      },
+      italy: {
+        title: 'Италия: Рим, Флоренция и Венеция',
+        price: '510 000 ₸ / чел.',
+        desc: 'Колизей, галерея Уффици, прогулка на гондоле и дегустация итальянской кухни с русскоязычным гидом.',
+        img: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1000&q=80'
+      },
+      uk: {
+        title: 'Великобритания: Легендарный Лондон и Оксфорд',
+        price: '650 000 ₸ / чел.',
+        desc: 'Биг-Бен, Тауэр, смена караула у Букингемского дворца, поездка в Оксфорд и визовое сопровождение.',
+        img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80'
+      },
+      spain: {
+        title: 'Испания: Солнечная Барселона и Коста-Брава',
+        price: '495 000 ₸ / чел.',
+        desc: 'Шедевры Гауди, Саграда Фамилия, прогулка по бульвару Рамбла и 4 дня отдыха на побережье Средиземного моря.',
+        img: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1000&q=80'
+      }
+    };
+
+    const selected = toursData[tourKey] || toursData.germany;
+    document.getElementById('tourTitle').textContent = selected.title;
+    document.getElementById('tourPrice').textContent = selected.price;
+    document.getElementById('tourDesc').textContent = selected.desc;
+    document.getElementById('tourImage').src = selected.img;
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('bookStatus');
+      const date = document.getElementById('bookDate').value;
+      const guests = document.getElementById('bookGuests').value;
+      const phone = document.getElementById('bookPhone').value.trim();
+      const consent = document.getElementById('bookConsent').checked;
+
+      if (!date || phone.length < 10 || !consent) {
+        status.className = 'form-status error';
+        status.textContent = 'Заполните дату, телефон и подтвердите согласие на обработку данных.';
+        return;
+      }
+
+      status.className = 'form-status';
+      status.textContent = 'Сохранение заявки...';
+
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tour: selected.title, date, guests, phone, consent })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Ошибка бронирования');
+        status.className = 'form-status success';
+        status.textContent = 'Заявка успешно создана! Статус можно отследить в Личном кабинете.';
+      } catch (err) {
+        status.className = 'form-status error';
+        status.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
