@@ -49,17 +49,11 @@
       </div>
     </section>
 
-    <!-- Популярные направления (Германия и Франция из наброска) -->
-    <section class="tours-section" id="tours">
-      <div class="container">
-        <h2 class="section-title" data-i18n="popular_title">Популярные направления</h2>
-
-        <div class="tours-list">
-          <!-- Карточка 1: Германия -->
+    <div class="tours-list">
+          <!-- 1. Германия -->
           <article class="tour-card">
             <div class="tour-img-wrap">
-              <!-- Замени на легальное фото с Unsplash/Pexels с указанием автора в отчете -->
-              <img src="https://images.pexels.com/photos/35404607/pexels-photo-35404607/free-photo-of-brandenburg-gate-in-berlin-germany.jpeg" 
+              <img src="https://unsplash.com" 
                    alt="Историческая архитектура Германии" loading="lazy">
             </div>
             <div class="tour-body">
@@ -74,15 +68,15 @@
                   <span class="price-label" data-i18n="price_from">от</span>
                   <strong>480 000 ₸</strong>
                 </div>
-                <button type="button" class="btn btn-primary book-btn" data-tour="Германия" data-i18n="btn_book">Забронировать</button>
+                <a href="tour-details.html?tour=germany" class="btn btn-primary" data-i18n="btn_book">Забронировать</a>
               </div>
             </div>
           </article>
 
-          <!-- Карточка 2: Франция -->
+          <!-- 2. Франция -->
           <article class="tour-card">
             <div class="tour-img-wrap">
-              <img src="https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg" 
+              <img src="https://unsplash.com" 
                    alt="Вид на Париж и Эйфелеву башню" loading="lazy">
             </div>
             <div class="tour-body">
@@ -97,14 +91,126 @@
                   <span class="price-label" data-i18n="price_from">от</span>
                   <strong>540 000 ₸</strong>
                 </div>
-                <button type="button" class="btn btn-primary book-btn" data-tour="Франция" data-i18n="btn_book">Забронировать</button>
+                <a href="tour-details.html?tour=france" class="btn btn-primary" data-i18n="btn_book">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Греция -->
+          <article class="tour-card">
+            <div class="tour-img-wrap">
+              <img src="https://unsplash.com" 
+                   alt="Белоснежные дома Санторини в Греции" loading="lazy">
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta">
+                <span class="badge" data-i18n="tag_sea">Море и экскурсии</span>
+                <span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span>
+              </div>
+              <h3 data-i18n="greece_title">Греция: Античные Афины и остров Санторини</h3>
+              <p data-i18n="greece_desc">Посещение Акрополя, паром на Санторини, закаты в Ие и пляжный отдых на Эгейском море.</p>
+              <div class="tour-footer">
+                <div class="price">
+                  <span class="price-label" data-i18n="price_from">от</span>
+                  <strong>460 000 ₸</strong>
+                </div>
+                <a href="tour-details.html?tour=greece" class="btn btn-primary" data-i18n="btn_book">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Польша -->
+          <article class="tour-card">
+            <div class="tour-img-wrap">
+              <img src="https://unsplash.com" 
+                   alt="Старый город в Варшаве, Польша" loading="lazy">
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta">
+                <span class="badge" data-i18n="tag_budget">Выгодная цена</span>
+                <span class="duration" data-i18n="dur_6">6 дней / 5 ночей</span>
+              </div>
+              <h3 data-i18n="poland_title">Польша: Королевский Краков и Варшава</h3>
+              <p data-i18n="poland_desc">Прогулки по Старому городу Варшавы, Вавельский замок в Кракове, соляная шахта Величка и трансферы.</p>
+              <div class="tour-footer">
+                <div class="price">
+                  <span class="price-label" data-i18n="price_from">от</span>
+                  <strong>390 000 ₸</strong>
+                </div>
+                <a href="tour-details.html?tour=poland" class="btn btn-primary" data-i18n="btn_book">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Италия -->
+          <article class="tour-card">
+            <div class="tour-img-wrap">
+              <img src="https://unsplash.com" 
+                   alt="Колизей в Риме, Италия" loading="lazy">
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta">
+                <span class="badge" data-i18n="tag_popular">Популярное</span>
+                <span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span>
+              </div>
+              <h3 data-i18n="italy_title">Италия: Рим, Флоренция и Венеция</h3>
+              <p data-i18n="italy_desc">Колизей, галерея Уффици, прогулка на гондоле и дегустация итальянской кухни с русскоязычным гидом.</p>
+              <div class="tour-footer">
+                <div class="price">
+                  <span class="price-label" data-i18n="price_from">от</span>
+                  <strong>510 000 ₸</strong>
+                </div>
+                <a href="tour-details.html?tour=italy" class="btn btn-primary" data-i18n="btn_book">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Великобритания -->
+          <article class="tour-card">
+            <div class="tour-img-wrap">
+              <img src="https://unsplash.com" 
+                   alt="Биг-Бен и Темза в Лондоне, Великобритания" loading="lazy">
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta">
+                <span class="badge" data-i18n="tag_exclusive">Эксклюзив</span>
+                <span class="duration" data-i18n="dur_8">8 дней / 7 ночей</span>
+              </div>
+              <h3 data-i18n="uk_title">Великобритания: Легендарный Лондон и Оксфорд</h3>
+              <p data-i18n="uk_desc">Биг-Бен, Тауэр, смена караула у Букингемского дворца, поездка в Оксфорд и визовое сопровождение.</p>
+              <div class="tour-footer">
+                <div class="price">
+                  <span class="price-label" data-i18n="price_from">от</span>
+                  <strong>650 000 ₸</strong>
+                </div>
+                <a href="tour-details.html?tour=uk" class="btn btn-primary" data-i18n="btn_book">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Испания -->
+          <article class="tour-card">
+            <div class="tour-img-wrap">
+              <img src="https://unsplash.com" 
+                   alt="Архитектура Барселоны, Испания" loading="lazy">
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta">
+                <span class="badge" data-i18n="tag_hit">Хит сезона</span>
+                <span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span>
+              </div>
+              <h3 data-i18n="spain_title">Испания: Солнечная Барселона и Коста-Брава</h3>
+              <p data-i18n="spain_desc">Шедевры Гауди, Саграда Фамилия, прогулка по бульвару Рамбла и 4 дня отдыха на побережье Средиземного моря.</p>
+              <div class="tour-footer">
+                <div class="price">
+                  <span class="price-label" data-i18n="price_from">от</span>
+                  <strong>495 000 ₸</strong>
+                </div>
+                <a href="tour-details.html?tour=spain" class="btn btn-primary" data-i18n="btn_book">Забронировать</a>
               </div>
             </div>
           </article>
         </div>
-      </div>
-    </section>
-  </main>
 
   <!-- Подвал с обязательными требованиями РК -->
   <footer class="footer" id="contacts">
