@@ -466,3 +466,27 @@ body {
     font-size: 0.8rem;
   }
 }
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .lang-btn, .header-right .btn {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    min-height: 34px;
+  }
+}
+
