@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шарамба — Туристическое агентство</title>
+  <meta name="description" content="Авторские и экскурсионные туры в Европу от агентства Шарамба.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="index.html" class="logo">Шарамба</a>
+      </div>
+
+      <!-- Навигация -->
+      <nav class="nav" id="mainNav" aria-label="Главное меню">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Главная</a>
+        <a href="#tours" class="nav-link" data-i18n="nav_tours">Каталог туров</a>
+        <a href="legal.html#terms" class="nav-link" data-i18n="nav_terms">Оплата и возврат</a>
+        <a href="#contacts" class="nav-link" data-i18n="nav_contacts">Контакты</a>
+      </nav>
+
+      <!-- Правая часть: Языки + Вход/Регистрация -->
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Выбор языка">
+          <button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button>
+          <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
+        </div>
+        <button type="button" class="btn btn-outline" id="openLoginBtn" data-i18n="btn_login">Войти</button>
+        <button type="button" class="btn btn-primary" id="openRegisterBtn" data-i18n="btn_register">зарегистрироваться</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный баннер (по твоему наброску) -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1 data-i18n="hero_title">Откройте Европу вместе с «Шарамба»</h1>
+        <p data-i18n="hero_subtitle">Комфортные туры, визовая поддержка и прозрачные цены без скрытых комиссий.</p>
+        <a href="#tours" class="btn btn-primary btn-lg" data-i18n="hero_cta">Выбрать тур</a>
+      </div>
+    </section>
+
+    <!-- Популярные направления (Германия и Франция из наброска) -->
+    <section class="tours-section" id="tours">
+      <div class="container">
+        <h2 class="section-title" data-i18n="popular_title">Популярные направления</h2>
+
+        <div class="tours-list">
+          <!-- Карточка 1: Германия -->
+          <article class="tour-card">
+            <div class="tour-img-wrap">
+              <!-- Замени на легальное фото с Unsplash/Pexels с указанием автора в отчете -->
+              <img src="https://images.pexels.com/photos/35404607/pexels-photo-35404607/free-photo-of-brandenburg-gate-in-berlin-germany.jpeg" 
+                   alt="Историческая архитектура Германии" loading="lazy">
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta">
+                <span class="badge" data-i18n="tag_hit">Хит сезона</span>
+                <span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span>
+              </div>
+              <h3 data-i18n="germany_title">Германия: Классика Баварии и Берлин</h3>
+              <p data-i18n="germany_desc">Экскурсии по историческому центру Берлина, замки Баварии, трансферы и проживание в отелях 4* с завтраками.</p>
+              <div class="tour-footer">
+                <div class="price">
+                  <span class="price-label" data-i18n="price_from">от</span>
+                  <strong>480 000 ₸</strong>
+                </div>
+                <button type="button" class="btn btn-primary book-btn" data-tour="Германия" data-i18n="btn_book">Забронировать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 2: Франция -->
+          <article class="tour-card">
+            <div class="tour-img-wrap">
+              <img src="https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg" 
+                   alt="Вид на Париж и Эйфелеву башню" loading="lazy">
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta">
+                <span class="badge" data-i18n="tag_popular">Популярное</span>
+                <span class="duration" data-i18n="dur_8">8 дней / 7 ночей</span>
+              </div>
+              <h3 data-i18n="france_title">Франция: Романтика Парижа и Лазурный берег</h3>
+              <p data-i18n="france_desc">Прогулка по Сене, посещение Лувра, обзорная экскурсия по Парижу и 3 дня отдыха в Ницце.</p>
+              <div class="tour-footer">
+                <div class="price">
+                  <span class="price-label" data-i18n="price_from">от</span>
+                  <strong>540 000 ₸</strong>
+                </div>
+                <button type="button" class="btn btn-primary book-btn" data-tour="Франция" data-i18n="btn_book">Забронировать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал с обязательными требованиями РК -->
+  <footer class="footer" id="contacts">
+    <div class="container footer-grid">
+      <div>
+        <h4>ТОО «Шарамба Тревел»</h4>
+        <p data-i18n="footer_addr">Республика Казахстан, г. Тараз, пр. Толе би, 45, офис 12</p>
+        <p>Тел.: <a href="tel:+77001234567">+7 (700) 123-45-67</a></p>
+        <p>Email: <a href="mailto:info@sharamba-travel.kz">info@sharamba-travel.kz</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_docs">Правовая информация</h4>
+        <ul class="footer-links">
+          <li><a href="legal.html#privacy" data-i18n="link_privacy">Политика конфиденциальности (ПДн РК)</a></li>
+          <li><a href="legal.html#terms" data-i18n="link_terms">Условия оплаты, доставки документов и возврата</a></li>
+          <li><a href="legal.html#consumer" data-i18n="link_consumer">Защита прав потребителей и претензии</a></li>
+          <li><a href="legal.html#sources" data-i18n="link_sources">Источники материалов и лицензии</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footer_disclaimer">© 2026 Турагентство «Шарамба». Учебный демонстрационный проект. Реальные персональные данные и оплата картой не обрабатываются.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно Входа / Регистрации (по твоему первому наброску) -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">&times;</button>
+      <h2 id="modalTitle" data-i18n="modal_login_title">Вход в личный кабинет</h2>
+
+      <!-- Переключатель Вход / Регистрация -->
+      <div class="auth-tabs">
+        <button type="button" class="tab-btn active" data-tab="login" data-i18n="btn_login">Войти</button>
+        <button type="button" class="tab-btn" data-tab="register" data-i18n="btn_register">Зарегаться</button>
+      </div>
+
+      <!-- Форма Входа -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" required maxlength="100" placeholder="user@example.kz">
+          <span class="error-msg" id="loginEmailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="label_pass">Пароль</label>
+          <input type="password" id="loginPassword" name="password" required minlength="6" maxlength="64">
+          <span class="error-msg" id="loginPassErr"></span>
+        </div>
+
+        <div class="form-actions-row">
+          <a href="#reset" id="forgotPassLink" class="small-link" data-i18n="forgot_pass">Забыли пароль?</a>
+        </div>
+
+        <div class="form-status" id="loginStatus" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_submit_login">Войти</button>
+      </form>
+
+      <!-- Форма Регистрации (с требованием РК по согласию) -->
+      <form id="registerForm" hidden novalidate>
+        <div class="form-group">
+          <label for="regName" data-i18n="label_name">Имя</label>
+          <input type="text" id="regName" name="name" required minlength="2" maxlength="50" placeholder="Айдос">
+          <span class="error-msg" id="regNameErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" name="email" required maxlength="100" placeholder="user@example.kz">
+          <span class="error-msg" id="regEmailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword" data-i18n="label_pass">Пароль (минимум 6 символов)</label>
+          <input type="password" id="regPassword" name="password" required minlength="6" maxlength="64">
+          <span class="error-msg" id="regPassErr"></span>
+        </div>
+
+        <!-- Обязательный неотмеченный чекбокс по Закону РК о ПДн -->
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="regConsent" name="consent" required>
+          <label for="regConsent" data-i18n="consent_text">
+            Я даю согласие ТОО «Шарамба Тревел» на сбор и обработку моих персональных данных (имя, email) для регистрации и бронирования туров на срок до отзыва согласия согласно <a href="legal.html#privacy" target="_blank">Политике конфиденциальности</a>.
+          </label>
+          <span class="error-msg" id="regConsentErr"></span>
+        </div>
+
+        <div class="form-status" id="regStatus" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_submit_reg">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
