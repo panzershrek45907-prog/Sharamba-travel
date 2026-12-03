@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — Шарамба</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="logo">Шарамба</a>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="tours.html" class="nav-link">Каталог туров</a>
+        <a href="cabinet.html" class="nav-link active">Кабинет</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="btn btn-outline" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 40px 16px; max-width: 900px;">
+    <h1 class="section-title">Личный кабинет клиента</h1>
+
+    <section style="background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 24px;">
+      <h3>Профиль пользователя</h3>
+      <p id="userInfo" style="margin-top: 8px; color: #334155;">Загрузка данных профиля...</p>
+    </section>
+
+    <section style="background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3>Мои заявки на туры</h3>
+        <a href="tours.html" class="btn btn-primary" style="min-height: 36px; padding: 6px 12px;">+ Выбрать новый тур</a>
+      </div>
+      <div id="bookingsList" style="color: #475569;">Загрузка списка заявок...</div>
+    </section>
+
+    <section style="background: #fef2f2; padding: 20px; border-radius: 10px; border: 1px solid #fecaca;">
+      <h3 style="color: #991b1b; margin-bottom: 8px;">Управление персональными данными (Закон РК)</h3>
+      <p style="font-size: 0.9rem; color: #7f1d1d; margin-bottom: 14px;">
+        В соответствии со ст. 8 Закона РК «О персональных данных и их защите» вы имеете право в любой момент отозвать согласие на сбор и обработку персональных данных и удалить свой аккаунт из базы данных системы.
+      </p>
+      <button type="button" id="revokeConsentBtn" class="btn" style="background: #dc2626; color: #fff;">
+        Отозвать согласие и удалить аккаунт
+      </button>
+      <div class="form-status" id="revokeStatus" style="margin-top: 10px;"></div>
+    </section>
+  </main>
+
+  <script>
+    async function loadCabinet() {
+      try {
+        const res = await fetch('/api/me');
+        if (!res.ok) {
+          document.getElementById('userInfo').textContent = 'Вы не авторизованы. Перейдите на главную страницу и войдите в аккаунт.';
+          document.getElementById('bookingsList').textContent = 'Нет доступных заявок.';
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('userInfo').innerHTML = `<strong>Имя:</strong> ${data.user.name} <br> <strong>Email:</strong> ${data.user.email} <br> <strong>Согласие на ПДн:</strong> Подтверждено (${data.user.consent_date})`;
+        
+        if (data.bookings.length === 0) {
+          document.getElementById('bookingsList').textContent = 'У вас пока нет активных броней.';
+        } else {
+          document.getElementById('bookingsList').innerHTML = data.bookings.map(b => 
+            `<div style="padding: 12px; border-bottom: 1px solid #e2e8f0;">
+              <strong>${b.tour_name}</strong> — Дата вылета: ${b.travel_date}, Туристов: ${b.guests}, Тел.: ${b.phone} <br>
+              <span class="badge" style="margin-top: 4px; display: inline-block;">${b.status}</span>
+            </div>`
+          ).join('');
+        }
+      } catch (e) {
+        document.getElementById('userInfo').textContent = 'Бэкенд D1 еще не подключен (ожидается настройка Worker).';
+      }
+    }
+
+    document.getElementById('revokeConsentBtn').addEventListener('click', async () => {
+      if (!confirm('Вы уверены? Все ваши персональные данные и заявки будут безвозвратно удалены.')) return;
+      const res = await fetch('/api/revoke', { method: 'POST' });
+      if (res.ok) {
+        alert('Ваше согласие отозвано, персональные данные удалены из базы.');
+        window.location.href = 'index.html';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = 'index.html';
+    });
+
+    loadCabinet();
+  </script>
+</body>
+</html>
