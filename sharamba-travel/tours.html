@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог туров — Шарамба</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+<div class="container header-inner">
+<div class="header-left">
+<button class="burger-btn" id="burgerBtn" aria-label="Меню"><span></span><span></span><span></span></button>
+<a href="index.html" class="logo">Шарамба</a>
+</div>
+<nav class="nav" id="mainNav">
+<a href="index.html" class="nav-link" data-i18n="nav_home">Главная</a>
+<a href="tours.html" class="nav-link active" data-i18n="nav_tours">Каталог туров</a>
+<a href="legal.html#terms" class="nav-link" data-i18n="nav_terms">Оплата и возврат</a>
+<a href="cabinet.html" class="nav-link" data-i18n="nav_cabinet">Кабинет</a>
+</nav>
+<div class="header-right">
+<div class="lang-switch">
+<button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button>
+<button type="button" class="lang-btn active" data-lang="ru">РУС</button>
+</div>
+<button type="button" class="btn btn-outline" id="openLoginBtn" data-i18n="btn_login">Войти</button>
+</div>
+</div>
+</header>
+<main class="container" style="padding:40px 16px;">
+<h1 class="section-title" data-i18n="nav_tours">Каталог туров</h1>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;background:#fff;padding:16px;border-radius:10px;border:1px solid #cbd5e1;">
+<select id="countryFilter" style="min-height:40px;padding:8px 12px;border-radius:6px;border:1px solid #cbd5e1;">
+<option value="all">Все страны / Барлық елдер</option>
+<option value="germany">Германия</option>
+<option value="france">Франция</option>
+<option value="greece">Греция</option>
+<option value="poland">Польша</option>
+<option value="italy">Италия</option>
+<option value="uk">Великобритания</option>
+<option value="spain">Испания</option>
+</select>
+<select id="priceFilter" style="min-height:40px;padding:8px 12px;border-radius:6px;border:1px solid #cbd5e1;">
+<option value="9999999">Любая цена / Кез келген баға</option>
+<option value="470000">До 470 000 ₸</option>
+<option value="520000">До 520 000 ₸</option>
+<option value="600000">До 600 000 ₸</option>
+</select>
+</div>
+<div class="tours-list" id="catalogList">
+<article class="tour-card" data-country="germany" data-price="480000">
+<div class="tour-img-wrap"><img src="https://unsplash.com" alt="Германия" loading="lazy"></div>
+<div class="tour-body">
+<div class="tour-meta"><span class="badge" data-i18n="tag_hit">Хит сезона</span><span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span></div>
+<h3 data-i18n="germany_title">Германия: Классика Баварии и Берлин</h3>
+<p data-i18n="germany_desc">Экскурсии по историческому центру Берлина, замки Баварии, трансферы и проживание в отелях 4* с завтраками.</p>
+<div class="tour-footer"><div class="price"><span data-i18n="price_from">от</span> <strong>480 000 ₸</strong></div><a href="tour-details.html?tour=germany" class="btn btn-primary" data-i18n="btn_book">Забронировать</a></div>
+</div>
+</article>
+<article class="tour-card" data-country="france" data-price="540000">
+<div class="tour-img-wrap"><img src="https://unsplash.com" alt="Франция" loading="lazy"></div>
+<div class="tour-body">
+<div class="tour-meta"><span class="badge" data-i18n="tag_popular">Популярное</span><span class="duration" data-i18n="dur_8">8 дней / 7 ночей</span></div>
+<h3 data-i18n="france_title">Франция: Романтика Парижа и Лазурный берег</h3>
+<p data-i18n="france_desc">Прогулка по Сене, посещение Лувра, обзорная экскурсия по Парижу и 3 дня отдыха в Ницце.</p>
+<div class="tour-footer"><div class="price"><span data-i18n="price_from">от</span> <strong>540 000 ₸</strong></div><a href="tour-details.html?tour=france" class="btn btn-primary" data-i18n="btn_book">Забронировать</a></div>
+</div>
+</article>
+<article class="tour-card" data-country="greece" data-price="460000">
+<div class="tour-img-wrap"><img src="https://unsplash.com" alt="Греция" loading="lazy"></div>
+<div class="tour-body">
+<div class="tour-meta"><span class="badge" data-i18n="tag_sea">Море и экскурсии</span><span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span></div>
+<h3 data-i18n="greece_title">Греция: Античные Афины и остров Санторини</h3>
+<p data-i18n="greece_desc">Посещение Акрополя, паром на Санторини, закаты в Ие и пляжный отдых на Эгейском море.</p>
+<div class="tour-footer"><div class="price"><span data-i18n="price_from">от</span> <strong>460 000 ₸</strong></div><a href="tour-details.html?tour=greece" class="btn btn-primary" data-i18n="btn_book">Забронировать</a></div>
+</div>
+</article>
+<article class="tour-card" data-country="poland" data-price="390000">
+<div class="tour-img-wrap"><img src="https://unsplash.com" alt="Польша" loading="lazy"></div>
+<div class="tour-body">
+<div class="tour-meta"><span class="badge" data-i18n="tag_budget">Выгодная цена</span><span class="duration" data-i18n="dur_6">6 дней / 5 ночей</span></div>
+<h3 data-i18n="poland_title">Польша: Королевский Краков и Варшава</h3>
+<p data-i18n="poland_desc">Прогулки по Старому городу Варшавы, Вавельский замок в Кракове, соляная шахта Величка и трансферы.</p>
+<div class="tour-footer"><div class="price"><span data-i18n="price_from">от</span> <strong>390 000 ₸</strong></div><a href="tour-details.html?tour=poland" class="btn btn-primary" data-i18n="btn_book">Забронировать</a></div>
+</div>
+</article>
+<article class="tour-card" data-country="italy" data-price="510000">
+<div class="tour-img-wrap"><img src="https://unsplash.com" alt="Италия" loading="lazy"></div>
+<div class="tour-body">
+<div class="tour-meta"><span class="badge" data-i18n="tag_popular">Популярное</span><span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span></div>
+<h3 data-i18n="italy_title">Италия: Рим, Флоренция и Венеция</h3>
+<p data-i18n="italy_desc">Колизей, галерея Уффици, прогулка на гондоле и дегустация итальянской кухни с русскоязычным гидом.</p>
+<div class="tour-footer"><div class="price"><span data-i18n="price_from">от</span> <strong>510 000 ₸</strong></div><a href="tour-details.html?tour=italy" class="btn btn-primary" data-i18n="btn_book">Забронировать</a></div>
+</div>
+</article>
+<article class="tour-card" data-country="uk" data-price="650000">
+<div class="tour-img-wrap"><img src="https://unsplash.com" alt="Великобритания" loading="lazy"></div>
+<div class="tour-body">
+<div class="tour-meta"><span class="badge" data-i18n="tag_exclusive">Эксклюзив</span><span class="duration" data-i18n="dur_8">8 дней / 7 ночей</span></div>
+<h3 data-i18n="uk_title">Великобритания: Легендарный Лондон и Оксфорд</h3>
+<p data-i18n="uk_desc">Биг-Бен, Тауэр, смена караула у Букингемского дворца, поездка в Оксфорд и визовое сопровождение.</p>
+<div class="tour-footer"><div class="price"><span data-i18n="price_from">от</span> <strong>650 000 ₸</strong></div><a href="tour-details.html?tour=uk" class="btn btn-primary" data-i18n="btn_book">Забронировать</a></div>
+</div>
+</article>
+<article class="tour-card" data-country="spain" data-price="495000">
+<div class="tour-img-wrap"><img src="https://unsplash.com" alt="Испания" loading="lazy"></div>
+<div class="tour-body">
+<div class="tour-meta"><span class="badge" data-i18n="tag_hit">Хит сезона</span><span class="duration" data-i18n="dur_7">7 дней / 6 ночей</span></div>
+<h3 data-i18n="spain_title">Испания: Солнечная Барселона и Коста-Брава</h3>
+<p data-i18n="spain_desc">Шедевры Гауди, Саграда Фамилия, прогулка по бульвару Рамбла и 4 дня отдыха на побережье Средиземного моря.</p>
+<div class="tour-footer"><div class="price"><span data-i18n="price_from">от</span> <strong>495 000 ₸</strong></div><a href="tour-details.html?tour=spain" class="btn btn-primary" data-i18n="btn_book">Забронировать</a></div>
+</div>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="container footer-bottom"><p>© 2026 ТОО «Шарамба Тревел», г. Тараз. <a href="legal.html#privacy">Политика конфиденциальности</a> | <a href="legal.html#terms">Условия возврата</a></p></div>
+</footer>
+<script src="js/app.js"></script>
+<script>
+const cFilter=document.getElementById('countryFilter'),pFilter=document.getElementById('priceFilter');
+function filterTours(){const c=cFilter.value,p=Number(pFilter.value);document.querySelectorAll('#catalogList .tour-card').forEach(k=>{k.style.display=((c==='all'||k.dataset.country===c)&&Number(k.dataset.price)<=p)?'grid':'none';});}
+cFilter.addEventListener('change',filterTours);pFilter.addEventListener('change',filterTours);
+</script>
+</body>
+</html>
