@@ -1,7 +1,16 @@
 {
   "name": "sharamba-travel",
+  "main": "worker.js",
   "compatibility_date": "2026-12-03",
   "assets": {
-    "directory": "./sharamba-travel"
-  }
+    "directory": "./sharamba-travel",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sharamba-db",
+      "database_id": "ВСТАВЬ_СЮДА_СВОЙ_DATABASE_ID"
+    }
+  ]
 }
